@@ -1,0 +1,61 @@
+import type React from "react"
+import type { Metadata } from "next"
+import { Inter, Tajawal, Geist_Mono } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
+import { UserProvider } from "@/contexts/user-context"
+import { LanguageProvider } from "@/contexts/language-context"
+import "./globals.css"
+
+// إعداد الخطوط
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const tajawal = Tajawal({
+  subsets: ["arabic"],
+  weight: ["400", "500", "700"],
+  variable: "--font-tajawal",
+})
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+
+// إعدادات الميتا داتا (تم حذف generator الخاص بـ v0)
+export const metadata: Metadata = {
+  title: "FERZA RECYCLE - Recycle Today, Save Tomorrow",
+  description:
+    "Professional green-tech recycling application for customers and shop owners. Join the sustainable future with FERZA RECYCLE.",
+  icons: {
+    icon: [
+      {
+        url: "/icon-light-32x32.png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icon-dark-32x32.png",
+        media: "(prefers-color-scheme: dark)",
+      },
+      {
+        url: "/icon.svg",
+        type: "image/svg+xml",
+      },
+    ],
+    apple: "/apple-icon.png",
+  },
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="ar" suppressHydrationWarning>
+      <body
+        className={`${inter.variable} ${tajawal.variable} ${geistMono.variable} font-sans antialiased`}
+      >
+        <UserProvider>
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
+        </UserProvider>
+        <Analytics />
+      </body>
+    </html>
+  )
+}
